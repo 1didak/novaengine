@@ -50,19 +50,30 @@ int main() {
         Ventana ventana("NovaEngine", 800, 600);
         bool ejecutando = true;
 
+        Uint64 anterior = SDL_GetPerformanceCounter();
+        const double frecuencia = static_cast<double>(SDL_GetPerformanceFrequency());
+
+        double tiempo_total = 0.0;
+        double contador_segundos = 0.0;
+
         while (ejecutando) {
             SDL_Event evento;
-
-            // TODO 5: mientras haya eventos pendientes, procésalos con SDL_PollEvent(&evento).
-            //         Si evento.type es SDL_EVENT_QUIT, pon ejecutando a false.
+            Uint64 actual = SDL_GetPerformanceCounter();
+            double delta_time = static_cast<double>(actual - anterior) / frecuencia;
+            anterior = actual;
 
             while (SDL_PollEvent(&evento)) {
                 if (evento.type == SDL_EVENT_QUIT) {
                     ejecutando = false;
                 }
             }
+            tiempo_total += delta_time;
+            contador_segundos += delta_time;
 
-
+            if (contador_segundos >= 1.0) {
+                std::cout << "Han pasado " << static_cast<int>(tiempo_total) << " segundos\n";
+                contador_segundos -= 1.0;
+            }
         }
     }
     catch (const std::exception& e) {

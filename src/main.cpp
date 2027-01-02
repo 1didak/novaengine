@@ -27,6 +27,12 @@ int main() {
 
             SDL_Event evento;
             while (SDL_PollEvent(&evento)) {
+
+                if (evento.type == SDL_EVENT_KEY_DOWN && evento.key.key == SDLK_ESCAPE) {
+                    ejecutando = false;
+                }
+
+
                 if (evento.type == SDL_EVENT_QUIT) {
                     ejecutando = false;
                 }

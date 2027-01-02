@@ -14,6 +14,8 @@ Renderizador::~Renderizador() {
     if (renderizador_ != nullptr) {
         SDL_DestroyRenderer(renderizador_);
     }
+
+    SDL_SetRenderVSync(renderizador_, 1);
 }
 
 void Renderizador::limpiar(Uint8 rojo, Uint8 verde, Uint8 azul) {

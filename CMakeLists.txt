@@ -20,3 +20,10 @@ FetchContent_MakeAvailable(SDL3)
 
 add_executable(calentamiento src/main.cpp src/renderizador.cpp src/ventana.cpp)
 target_link_libraries(calentamiento PRIVATE SDL3::SDL3)
+
+option(NOVA_ASAN "Activar AddressSanitizer" OFF)
+
+if(NOVA_ASAN)
+    target_compile_options(calentamiento PRIVATE /fsanitize=address)
+    target_link_options(calentamiento PRIVATE /fsanitize=address)
+endif()
